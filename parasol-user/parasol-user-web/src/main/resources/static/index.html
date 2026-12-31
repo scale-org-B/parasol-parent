@@ -1,0 +1,34 @@
+<html>
+<body>
+	<style>
+		#accessToken
+		{
+		width:400px;
+		}
+	</style>
+	<form id="fileUpload" method="PUT" enctype="multipart/form-data"
+		action="/user/user/updateUserLoginRegister">
+		user head image: <input type="file" name="file">
+			<br /> <br/>
+			mobile : 
+			<input type="text" name="mobile" value="13717549185">
+			<br /> <br/>
+			email : 
+			<input type="text" name="email" value="abc@126.com">
+			<br /> <br/>
+			access_token : 
+			<input id="accessToken" type="text" name="access_token" value="">
+			<br/><br/>
+			 <input type="submit"
+			value="Upload"> Press here to upload the file!
+			<input type="hidden" name="_method" value="put" />  
+	</form>
+</body>
+<script>
+	var url = document.getElementById("fileUpload").action;
+	document.getElementById("fileUpload").addEventListener("click", function(){
+		var token = document.getElementById("accessToken");
+		this.action = url+"?"+token.name+"="+token.value;
+	});
+</script>
+</html>

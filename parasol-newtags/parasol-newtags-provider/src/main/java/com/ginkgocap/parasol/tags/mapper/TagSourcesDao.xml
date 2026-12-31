@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ginkgocap.parasol.tags.mapper.TagSourcesDao">
+
+    <delete id="deleteSourceByType" >
+        DELETE FROM tb_tag_source where userId=#{userId}
+        <if test=" tagId!=0 ">
+            AND tagId = #{tagId}
+        </if>
+        <if test=" sourceType!=0 ">
+            and sourceType = #{sourceType}
+        </if>
+        <if test=" sourceId!=0 ">
+            and sourceId = #{sourceId}
+        </if>
+    </delete>
+
+    <select id="selectSourceByTagId"  resultType="tagSource">
+        SELECT * from tb_tag_source where userId=#{userId} and sourceType!=18
+        <if test=" sourceType!=0 ">
+            and sourceType = #{sourceType}
+        </if>
+        <if test=" tagId!=0" >
+            and  tagId = #{tagId}
+        </if>
+        <if test=" keyword!=null and keyword!='' ">
+            and (sourceTitle LIKE CONCAT(CONCAT('%', #{keyword}), '%')
+            <if test=" sourceIdList!=null and sourceIdList.size>0 ">
+                OR id IN
+                <foreach collection="sourceIdList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            )
+        </if>
+        GROUP BY sourceId,sourceType
+        order by createAt DESC
+        limit #{start},#{size}
+    </select>
+
+    <select id="countSourceByTagId"  resultType="long">
+        SELECT COUNT(*) from tb_tag_source WHERE userId=#{userId} and sourceType!=18
+        AND id IN (
+        SELECT id from tb_tag_source where userId=#{userId}
+        <if test=" sourceType!=0 ">
+            and sourceType = #{sourceType}
+        </if>
+        <if test=" tagId!=0" >
+            and  tagId = #{tagId}
+        </if>
+        <if test=" keyword!=null and keyword!='' ">
+            and (sourceTitle LIKE CONCAT(CONCAT('%', #{keyword}), '%')
+            <if test=" sourceIdList!=null and sourceIdList.size>0">
+                OR id IN
+                <foreach collection="sourceIdList" index="index" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            )
+        </if>
+        GROUP BY sourceId,sourceType
+        )
+    </select>
+
+    <select id="searchSourceByTagIdAndtagName"  resultType="long">
+        SELECT id from tb_tag_source where userId=#{userId} and sourceType!=18
+        <if test=" sourceType!=0 ">
+            and sourceType = #{sourceType}
+        </if>
+        <if test=" tagId!=0" >
+            and  tagId = #{tagId}
+        </if>
+        AND sourceId IN (
+            SELECT s.sourceId FROM tb_tag t,tb_tag_source s where s.tagId=t.id
+            <if test=" userId!=0 ">
+                and s.userId=#{userId}
+            </if>
+            <if test=" keyword!=null and keyword!='' ">
+                and t.tagName LIKE CONCAT(CONCAT('%', #{keyword}), '%')
+            </if>
+        )
+        GROUP BY sourceId,sourceType
+    </select>
+
+    <select id="searchSourcesExctTag"  resultType="tagSource">
+        select * from tb_tag_source where userId=#{userId} and sourceType!=18
+        <if test=" sourceType!=0 ">
+            and sourceType = #{sourceType}
+        </if>
+        <if test=" keyword!=null and keyword!='' ">
+            and sourceTitle LIKE CONCAT(CONCAT('%', #{keyword}), '%')
+        </if>
+        and tagId not IN (
+             SELECT id FROM tb_tag where userId=#{userId} and tagName LIKE CONCAT(CONCAT('%', #{keyword}), '%')
+        )
+        GROUP BY sourceId,sourceType
+        order by createAt DESC
+    </select>
+
+    <insert id="insertSource" parameterType="tagSource">
+        INSERT INTO tb_tag_source (tagId,appId,userId,sourceId,sourceType,createAt,sourceTitle,sourceExtra,sourceColumnType,supDem)
+        VALUES (#{tagId},#{appId},#{userId},#{sourceId},#{sourceType},#{createAt},#{sourceTitle},#{sourceExtra},#{sourceColumnType},#{supDem})
+    </insert>
+
+
+    <select id="getTagSourcesBySourceId"  resultType="tagSource">
+        select * from tb_tag_source where userId=#{userId} and sourceType = #{sourceType} and sourceId=#{sourceId}
+    </select>
+</mapper>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="GB2312"?>
+<dal>
+	<default>
+		<dbStrategy name=""
+			clazz="com.lenovo.vctl.dal.dao.route.strategy.DefaultStrategy">
+			<pattern value="[0-9]$" group="g2" />
+		</dbStrategy>
+		<listenerClass className="" />
+		<idCenterDS ds="idCenterDS" />   <!-- 缺省IdCenter使用的数据源配置 -->
+	</default>
+	<route>
+		<object name="com.ginkgocap.parasol.oauth2.model.OauthClientDetails" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="id">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+ 		<!-- 通过通行证查找用户id是否存在 --> 
+          <map name="OauthClientDetails_Map_clientId"
+                 sqlitem="select id from oauth_client_details where client_id=? "
+                 sqlType="hsql" keyProperty="client_id" valueProperty="id"  update="true"/>	
+          <list name="OauthClientDetails_List_Id"
+                 sqlitem="select id from oauth_client_details where 1=? order by utime desc"
+                 sqlType="hsql" keyProperty="" valueProperty="id"  update="true"/>
+		</object>
+		<object name="com.ginkgocap.parasol.oauth2.model.OauthApprovals" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="id">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+          <list name="OauthApprovals_List_Id"
+                 sqlitem="select id from oauth_approvals where clientId=?  and userId=? "
+                 sqlType="hsql" keyProperty="clientId,userId" valueProperty="id"  update="true"/>
+		</object>												
+		<object name="com.ginkgocap.parasol.oauth2.model.OauthAccessToken" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="id">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+          <map name="OauthAccessToken_List_By_tokenId"
+                 sqlitem="select id from oauth_access_token where token_id=? "
+                 sqlType="hsql" keyProperty="tokenId" valueProperty="id"  update="true"/>
+          <map name="OauthAccessToken_List_By_refreshToken"
+                 sqlitem="select id from oauth_access_token where refresh_token=?"
+                 sqlType="hsql" keyProperty="refresh_token" valueProperty="id"  update="true"/>
+          <map name="OauthAccessToken_List_By_Authentication_Id"
+                 sqlitem="select id from oauth_access_token where authentication_id=?"
+                 sqlType="hsql" keyProperty="authenticationId" valueProperty="id"  update="true"/>
+          <list name="OauthAccessToken_List_By_UserName_clientId"
+                 sqlitem="select id from oauth_access_token where user_name = ? and client_id = ?"
+                 sqlType="hsql" keyProperty="userName,clientId" valueProperty="id"  update="true"/>
+          <list name="OauthAccessToken_List_By_ClientId"
+                 sqlitem="select id from oauth_access_token where client_id = ?"
+                 sqlType="hsql" keyProperty="clientId" valueProperty="id"  update="true"/>
+		</object>
+		<object name="com.ginkgocap.parasol.oauth2.model.OauthRefreshToken" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="id">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+          <map name="OauthRefreshToken_List_By_tokenId"
+                 sqlitem="select id from oauth_refresh_token where token_id=? "
+                 sqlType="hsql" keyProperty="tokenId" valueProperty="id"  update="true"/>
+		</object>															
+		<object name="com.ginkgocap.parasol.oauth2.model.OauthCode" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="id">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+          <map name="OauthCode_List_By_Code"
+                 sqlitem="select id from oauth_code where code=? "
+                 sqlType="hsql" keyProperty="code" valueProperty="id"  update="true"/>
+		</object>															
+	</route>
+</dal>
+

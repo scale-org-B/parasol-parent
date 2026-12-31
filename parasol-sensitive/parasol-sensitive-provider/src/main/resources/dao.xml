@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="GB2312"?>
+<dal>
+	<default>
+		<dbStrategy name=""
+			clazz="com.lenovo.vctl.dal.dao.route.strategy.DefaultStrategy">
+			<pattern value="[0-9]$" group="g2" />
+		</dbStrategy>
+		<listenerClass className="" />
+		<idCenterDS ds="idCenterDS" />   <!-- 缺省IdCenter使用的数据源配置 -->
+	</default>
+	<route>
+		<!-- 在一个侦听器中实现before after -->
+		<object name="com.ginkgocap.parasol.sensitive.model.SensitiveWord" listenerClass="com.ginkgocap.ywxt.framework.dal.dao.listener.DefaultListener" strategyProperty="level">
+			<dbStrategy name="" clasz="com.ginkgocap.ywxt.framework.dal.dao.route.strategy.DefaultStrategy" useCRC32="true">
+				<pattern value="[02468]$" group="g2" />
+				<pattern value="[13579]$" group="g3" />
+			</dbStrategy>
+           
+			<!-- 通过名字找Code --> 
+           
+			<list name="SensitiveWord_Id_Name"
+                  sqlitem="select id from tb_sensitive_word where word=?"
+                  sqlType="hsql" keyProperty="word" valueProperty="id"  update="true"/>
+                  
+			<list name="SensitiveWord_Id_Level"
+                  sqlitem="select id from tb_sensitive_word where level>?"
+                  sqlType="hsql" keyProperty="level" valueProperty="id"  update="true"/>  
+			
+			<list name="SensitiveWord_Id_Level_Type"
+                  sqlitem="select id from tb_sensitive_word where level>? and type=?"
+                  sqlType="hsql" keyProperty="level,type" valueProperty="id"  update="true"/>
+                  
+		</object>
+		
+	</route>
+</dal>
+
